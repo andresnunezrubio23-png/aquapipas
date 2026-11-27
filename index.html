@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AquaPipas GDL</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<style>
+:root{color-scheme:dark;--bg:#060B14;--card:#0F172A;--line:#1E293B;--blue:#0EA5E9;--cyan:#06B6D4;--green:#10B981;--R:330px;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(max-width:640px){:root{--R:250px}}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:#E2E8F0;font-family:Inter,system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3,.f{font-family:'Plus Jakarta Sans',Inter,sans-serif}
+.hid{display:none!important}
+.glass{background:rgba(15,23,42,.72);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:1.1rem}
+.btn{background:linear-gradient(90deg,var(--blue),var(--cyan));color:#04121F;font-weight:700;border-radius:.8rem;padding:.75rem 1.2rem;border:0;cursor:pointer;display:inline-flex;gap:.5rem;align-items:center;justify-content:center;transition:transform .15s}
+.btn:active{transform:scale(.97)}
+.ghost{border:1px solid var(--line);background:var(--card);border-radius:.8rem;padding:.75rem 1.2rem;font-weight:600;cursor:pointer;color:#E2E8F0}
+.chip{border:1px solid var(--line);background:#0B1220;border-radius:99px;padding:.35rem .75rem;font-size:.78rem;cursor:pointer;color:#E2E8F0}
+.chip:hover,.chip.on{border-color:var(--blue);background:rgba(14,165,233,.15)}
+.inp{background:#0B1220;border:1px solid var(--line);border-radius:.7rem;padding:.55rem .75rem;color:#E2E8F0;font-size:.88rem;width:100%;min-width:0}
+.inp:focus{outline:2px solid var(--blue)}
+.aurora{position:absolute;inset:0;background:radial-gradient(600px 400px at 20% 10%,rgba(14,165,233,.25),transparent),radial-gradient(500px 400px at 85% 30%,rgba(6,182,212,.18),transparent),radial-gradient(500px 400px at 50% 100%,rgba(16,185,129,.14),transparent);animation:au 12s ease-in-out infinite alternate;pointer-events:none}
+@keyframes au{to{transform:translate3d(0,-20px,0) scale(1.08)}}
+/* agua */
+.wa{animation:wv 3.2s linear infinite}.wb{animation:wv 5s linear infinite reverse}
+@keyframes wv{to{transform:translateX(-220px)}}
+.bub{animation:bb 4s ease-in infinite}@keyframes bb{0%{transform:translateY(0);opacity:0}15%{opacity:.7}100%{transform:translateY(-230px);opacity:0}}
+.wv{position:absolute;left:0;right:0;bottom:0;height:10%;transition:height .5s ease-out;pointer-events:none;overflow:hidden}
+.wv .wave{position:absolute;top:-1px;left:0;width:200%;height:14px;animation:wh 3s linear infinite}
+.wv .body{position:absolute;top:12px;bottom:0;left:0;right:0;background:linear-gradient(#0EA5E9aa,#0369A1cc)}
+@keyframes wh{to{transform:translateX(-50%)}}
+.flowl{stroke-dasharray:8 6;animation:fl .6s linear infinite}@keyframes fl{to{stroke-dashoffset:-14}}
+.drop{animation:dr 3s ease-in infinite}@keyframes dr{0%{transform:translateY(-10px);opacity:0}20%{opacity:.9}100%{transform:translateY(60px);opacity:0}}
+/* órbita */
+.stage{perspective:1500px;height:370px;display:flex;align-items:center;justify-content:center}
+.ring{position:relative;width:210px;height:290px;transform-style:preserve-3d;will-change:transform}
+.oc{position:absolute;inset:0;border-radius:1.2rem;overflow:hidden;border:1px solid rgba(148,163,184,.25);box-shadow:0 20px 60px rgba(0,0,0,.5);background:#0B1220;cursor:pointer;transition:opacity .3s,filter .3s}
+.oc>svg,.oc>img{width:100%;height:100%;display:block;object-fit:cover}
+.mv>svg,.mv>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.oc .ix{position:absolute;left:12px;top:8px;font:800 30px 'Plus Jakarta Sans';color:rgba(226,232,240,.9);text-shadow:0 2px 10px #000}
+.dot{width:8px;height:8px;border-radius:99px;background:#334155;border:0;padding:0;cursor:pointer;transition:all .3s}.dot.on{width:28px;background:var(--blue)}
+.fade{transition:opacity .35s,transform .35s}.fade.out{opacity:0;transform:translateY(8px)}
+/* calc */
+input[type=range]{accent-color:#0EA5E9;width:100%}
+.rv{opacity:0;transform:translateY(24px);transition:all .7s}.rv.in{opacity:1;transform:none}
+.pulse{animation:pl 1.6s infinite}@keyframes pl{50%{opacity:.35}}
+/* chat */
+.msg{max-width:88%;padding:.55rem .8rem;border-radius:1rem;font-size:.88rem;line-height:1.35;white-space:pre-line}
+.bot{background:#111C30;border:1px solid var(--line);border-top-left-radius:.3rem}
+.me{background:var(--blue);color:#04121F;margin-left:auto;border-top-right-radius:.3rem;font-weight:500}
+/* admin */
+.tabb{padding:.5rem .9rem;border-radius:.7rem;font-size:.82rem;font-weight:600;cursor:pointer;border:1px solid var(--line);background:var(--card);color:#CBD5E1;white-space:nowrap}
+.tabb.on{background:var(--blue);color:#04121F;border-color:var(--blue)}
+.fl{display:block}.fl>span{display:block;font-size:.72rem;color:#94A3B8;margin-bottom:.2rem}
+.sw{padding:.4rem .8rem;border-radius:999px;font-size:.75rem;font-weight:700;cursor:pointer;border:0;background:transparent;color:#CBD5E1}.sw.on{background:var(--blue);color:#04121F}
+td,th{padding:.5rem .6rem;text-align:left;white-space:nowrap}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<nav class="fixed top-0 inset-x-0 z-40 border-b border-[#1E293B] bg-[#060B14]/85 backdrop-blur" style="padding-top:env(safe-area-inset-top,0px)">
+ <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
+  <a href="#top" class="f font-extrabold text-base whitespace-nowrap">💧 AquaPipas <span class="text-[#06B6D4]">GDL</span></a>
+  <div id="navLinks" class="hidden lg:flex gap-5 text-sm text-slate-300">
+   <a href="#calc">¿Cuánta agua?</a><a href="#hogares">Hogares</a><a href="#residenciales">Residenciales</a><a href="#comercios">Comercios</a><a href="#convenios">Acuerdos</a>
+  </div>
+  <div class="flex items-center gap-2">
+  <div class="relative"><button id="bell" class="hid ghost" style="padding:.35rem .65rem;position:relative" onclick="toggleBell()" aria-label="Notificaciones">🔔<span id="bellN" class="hid absolute -top-1 -right-1 text-[10px] font-bold bg-[#10B981] text-[#04121F] rounded-full w-4 h-4 grid place-items-center"></span></button>
+   <div id="np" class="hid absolute right-0 mt-2 w-72 glass p-3 text-sm" style="background:rgba(6,11,20,.97)"></div></div>
+  <div class="flex rounded-full p-1 bg-[#0F172A] border border-[#1E293B]">
+   <button class="sw on" data-v="client" onclick="setView('client')">Cliente</button>
+   <button class="sw" data-v="admin" onclick="setView('admin')">Admin</button>
+  </div></div>
+ </div>
+</nav>
+
+<div id="client-view">
+<header id="top" class="relative overflow-hidden px-4 pt-32 pb-16 text-center">
+ <div class="aurora"></div>
+ <div class="relative max-w-4xl mx-auto">
+  <span class="inline-flex items-center gap-2 text-xs px-3 py-1 rounded-full border border-[#1E293B] bg-[#0F172A]/80 text-[#06B6D4]"><i class="w-2 h-2 rounded-full bg-[#10B981] pulse"></i><span id="hZones"></span></span>
+  <h1 class="mt-6 text-5xl sm:text-7xl font-extrabold leading-[1.02]"><span id="hT1"></span><br><span id="hT2" class="bg-clip-text text-transparent" style="background-image:linear-gradient(90deg,#0EA5E9,#06B6D4,#10B981)"></span></h1>
+  <p id="hSub" class="mt-6 text-slate-300 text-lg max-w-2xl mx-auto"></p>
+  <div class="mt-8 flex flex-col sm:flex-row gap-3 justify-center">
+   <button class="btn" onclick="openChat()">Hablar con el agente</button>
+   <button class="ghost" onclick="document.getElementById('calc').scrollIntoView()">Ver cuánta agua necesito ↓</button>
+  </div>
+  <div class="mt-10 grid grid-cols-3 gap-3 text-xs sm:text-sm max-w-2xl mx-auto" id="hStats"></div>
+ </div>
+</header>
+
+<!-- CALCULADORA DE AGUA -->
+<section id="calc" class="px-4 py-16">
+ <div class="max-w-5xl mx-auto">
+  <div class="text-center"><div class="text-xs tracking-[.25em] text-[#06B6D4] font-bold">MIRA LA CANTIDAD</div><h2 class="text-3xl sm:text-4xl font-extrabold mt-2">¿Cuánta agua es?</h2><p class="text-slate-400 mt-2 text-sm">Mueve el control y observa cómo se llena. Una pipa = <span id="tankL">10,000</span> L.</p></div>
+  <div class="grid md:grid-cols-2 gap-6 mt-8 items-center">
+   <div class="glass p-5 relative">
+    <div class="relative mx-auto" style="max-width:300px">
+     <svg viewBox="0 0 260 300" class="w-full">
+      <defs><clipPath id="tc"><rect x="20" y="20" width="220" height="260" rx="30"/></clipPath><linearGradient id="wg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#38BDF8"/><stop offset="1" stop-color="#0369A1"/></linearGradient></defs>
+      <rect x="20" y="20" width="220" height="260" rx="30" fill="#0B1220" stroke="#334155" stroke-width="3"/>
+      <g clip-path="url(#tc)"><g id="tw" style="transition:transform .9s cubic-bezier(.2,.8,.2,1)"><g transform="translate(0,20)">
+       <path class="wb" d="M-260 0 Q-205 -12 -150 0 T-40 0 T70 0 T180 0 T290 0 T400 0 T510 0 V320 H-260Z" fill="#7DD3FC" opacity=".45"/>
+       <path class="wa" d="M-260 4 Q-205 -14 -150 4 T-40 4 T70 4 T180 4 T290 4 T400 4 T510 4 V320 H-260Z" fill="url(#wg)"/>
+       <g><circle class="bub" cx="70" cy="270" r="4" fill="#BAE6FD"/><circle class="bub" style="animation-delay:1.3s" cx="130" cy="270" r="3" fill="#BAE6FD"/><circle class="bub" style="animation-delay:2.4s" cx="190" cy="270" r="5" fill="#BAE6FD"/></g>
+      </g></g></g>
+      <rect x="20" y="20" width="220" height="260" rx="30" fill="none" stroke="rgba(148,163,184,.35)" stroke-width="3"/>
+     </svg>
+     <div class="absolute inset-0 grid place-items-center pointer-events-none text-center"><div><div id="cL" class="f text-4xl font-extrabold drop-shadow-[0_2px_8px_rgba(0,0,0,.6)]">10,000</div><div class="text-xs tracking-widest text-sky-100/90">LITROS</div></div></div>
+    </div>
+    <div id="pipas" class="flex flex-wrap gap-1.5 justify-center mt-4"></div>
+   </div>
+   <div class="space-y-5">
+    <div><div class="flex justify-between text-sm"><span>Volumen</span><b id="cN" class="text-[#0EA5E9]">1 pipa</b></div>
+     <input id="cSl" type="range" min="1" max="30" value="1" class="mt-2" aria-label="Número de pipas">
+     <div class="flex flex-wrap gap-2 mt-3" id="cChips"></div>
+     <input id="cCust" type="number" min="1" max="200" class="inp mt-3" placeholder="Otra cantidad de pipas (hasta 200)"></div>
+    <div><label class="text-xs text-slate-400">Zona</label><select id="cZona" class="inp mt-1"></select><div id="cHint" class="text-xs text-[#10B981] mt-1"></div></div>
+    <div class="grid grid-cols-3 gap-2 text-center" id="cEq"></div>
+    <p class="text-[11px] text-slate-500 -mt-2">Equivalencias aproximadas, solo ilustrativas.</p>
+    <div class="glass p-4 flex items-end justify-between gap-3"><div><div class="text-xs text-slate-400">Estimado</div><div id="cTot" class="f text-3xl font-extrabold text-[#0EA5E9]"></div><div id="cEta" class="text-xs text-[#10B981] mt-1"></div></div><button class="btn" onclick="reserveFromCalc()">Reservar con el agente</button></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- ÓRBITA -->
+<section id="orbita" style="height:560vh" class="relative">
+ <div class="sticky top-0 overflow-hidden pt-16 flex flex-col justify-center" style="height:100svh">
+  <div class="aurora" style="opacity:.6"></div>
+  <div class="relative text-center px-4">
+   <div class="text-xs tracking-[.25em] text-[#06B6D4] font-bold">LA ÓRBITA AQUAPIPAS</div>
+   <div class="stage mt-2" id="stage"><div class="ring" id="ring"></div></div>
+   <div id="info" class="fade max-w-xl mx-auto min-h-[170px]">
+    <div class="flex items-center justify-center gap-2"><span id="iN" class="text-xs text-[#10B981] font-bold"></span><span id="iM" class="text-xs px-2 py-0.5 rounded-full border border-[#1E293B] bg-[#0F172A] text-sky-200"></span></div>
+    <h2 id="iT" class="text-3xl sm:text-4xl font-extrabold mt-1"></h2>
+    <p id="iD" class="text-slate-400 mt-2 text-sm sm:text-base"></p>
+   </div>
+   <div class="flex gap-2 justify-center mt-3" id="dots"></div>
+   <p class="text-[11px] text-slate-500 mt-3">Desliza para girar · toca una tarjeta para saltar · el agua sube en la escena activa</p>
+  </div>
+ </div>
+</section>
+
+<!-- SEGMENTOS -->
+<section class="px-4 py-16"><div class="max-w-5xl mx-auto">
+ <div class="text-center mb-10"><div class="text-xs tracking-[.25em] text-[#06B6D4] font-bold">UN SERVICIO PARA CADA NECESIDAD</div><h2 class="text-3xl sm:text-4xl font-extrabold mt-2">Elige tu categoría</h2></div>
+ <div id="segs" class="space-y-6"></div>
+</div></section>
+
+<!-- CONVENIOS -->
+<section id="convenios" class="px-4 py-16 relative overflow-hidden"><div class="aurora" style="opacity:.5"></div>
+ <div class="relative max-w-5xl mx-auto">
+  <div class="text-center"><span class="text-xs px-3 py-1 rounded-full border border-[#10B981]/50 bg-[#10B981]/10 text-[#10B981] font-bold">ACUERDOS COMERCIALES</span>
+   <h2 id="cvT" class="text-3xl sm:text-4xl font-extrabold mt-4"></h2><p id="cvD" class="text-slate-400 mt-2 max-w-2xl mx-auto text-sm sm:text-base"></p></div>
+  <div id="cvs" class="grid md:grid-cols-2 gap-5 mt-8"></div>
+  <div class="grid sm:grid-cols-3 gap-3 mt-6 text-sm" id="cvSteps"></div>
+ </div>
+</section>
+<footer class="text-center text-xs text-slate-500 py-10 border-t border-[#1E293B]">© AquaPipas GDL · Demo interactiva</footer>
+</div>
+
+<!-- ADMIN -->
+<div id="admin-panel-view" class="hid pt-24 pb-16 px-4">
+ <div class="max-w-6xl mx-auto space-y-5">
+  <div class="flex items-center justify-between gap-3 flex-wrap"><div><h2 class="text-2xl sm:text-3xl font-extrabold">Panel de administración</h2><p class="text-xs text-slate-400">Todo lo que edites aquí se refleja en la Vista Cliente al instante.</p></div><button class="chip" onclick="resetDemo()">Restablecer demo</button></div>
+  <div id="tabs" class="flex gap-2 overflow-x-auto pb-1"></div>
+  <div id="adminBody"></div>
+ </div>
+</div>
+<div id="toast" class="fixed left-1/2 -translate-x-1/2 z-[60] px-4 py-3 rounded-xl bg-[#10B981] text-[#04121F] font-semibold text-sm shadow-xl hid" style="bottom:calc(20px + env(safe-area-inset-bottom,0px))"></div>
+
+<!-- AGENTE -->
+<button id="fab" onclick="openChat()" class="fixed z-40 btn" style="right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));border-radius:99px;padding:.9rem 1.1rem">💬 Agente</button>
+<div id="chat" class="fixed z-50 glass hid flex-col" style="right:12px;left:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));max-width:420px;margin-left:auto;height:min(640px,80svh);background:rgba(6,11,20,.97)">
+ <div class="flex items-center justify-between px-4 py-3 border-b border-[#1E293B]">
+  <div><div class="f font-bold text-sm">Agente AquaPipas</div><div class="text-[11px] text-[#10B981] flex items-center gap-1"><i class="w-1.5 h-1.5 rounded-full bg-[#10B981] pulse"></i><span id="chatLive"></span></div></div>
+  <button onclick="closeChat()" class="text-slate-400 text-xl px-2" aria-label="Cerrar">✕</button>
+ </div>
+ <div id="log" class="flex-1 overflow-y-auto p-3 flex flex-col gap-2"></div>
+ <div id="chips" class="px-3 pb-2 flex gap-2 flex-wrap"></div>
+ <form id="cf" class="p-3 pt-1 flex gap-2"><input id="ci" class="inp" placeholder="Escribe aquí…" autocomplete="off"><button class="btn">Enviar</button></form>
+</div>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const fmt=n=>'$'+Math.round(n).toLocaleString('es-MX');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+const getP=(o,p)=>p.split('.').reduce((a,k)=>a?.[k],o);
+const setP=(o,p,v)=>{const k=p.split('.'),l=k.pop();k.reduce((a,x)=>a[x],o)[l]=v};
+const ST=['🟡 Pendiente','🔵 En ruta','🟣 Descargando','🟢 Entregado'];
+
+/* ====== CONTENIDO ADMINISTRABLE (valores de ejemplo) ====== */
+const DEF={
+ hero:{t1:'Agua de confianza.',t2:'Experiencia y compromiso.',sub:'Pipas de agua sanitizadas de 10,000 litros para hogares, comercios, restaurantes y obras. Solicita tu cotización y consulta nuestra disponibilidad de manera rápida y sencilla.',stats:[['+10 años','de experiencia y confianza'],['+2,500','servicios realizados'],['CFDI','facturación para empresas y negocios']]},
+ pricing:{tankL:10000,volFrom:5,volPct:5,priorityFee:200},
+ cost:{water:450,fixedTrip:300,diesel:27,kmpl:4.6,wear:3.5,labor:120,fixMin:60,over:10,margin:35,round:50},
+ zones:[{name:'Aeropuerto y El Salto',km:7,speed:30,price:1800,eta:60,keys:'aeropuerto,el salto,juanacatlan',base:true},{name:'Guadalajara',km:22,speed:24,price:2500,eta:95,keys:'guadalajara,centro,providencia,chapultepec'},{name:'Zapopan',km:29,speed:20,price:3000,eta:110,keys:'zapopan,andares,patria,valle imperial'},{name:'Tlajomulco',km:15,speed:28,price:2150,eta:85,keys:'tlajomulco,lopez mateos,chulavista,santa fe'},{name:'Tlaquepaque',km:20,speed:28,price:2400,eta:90,keys:'tlaquepaque,tlaque'},{name:'Tonalá',km:25,speed:26,price:2650,eta:100,keys:'tonala'},{name:'Chapala',km:27,speed:40,price:2600,eta:120,keys:'chapala,ajijic'}],
+ scenes:[
+  {t:'Pozo certificado',d:'Cargamos 10,000 L de agua purificada en pozo certificado, con tanque sanitizado.',m:'10,000 L por pipa',k:'pozo',c:'#0EA5E9',img:''},
+  {t:'Te avisamos en cada paso',d:'Recibes una notificación cuando tu pipa sale hacia tu domicilio y otra cuando está llegando, para que estés listo para recibirla.',m:'Avisos por WhatsApp',k:'aviso',c:'#06B6D4',img:''},
+  {t:'Hogares y cisternas',d:'Urgencias resueltas rápido, sin tandeos ni sorpresas.',m:'Llegada en ~90 min',k:'casa',c:'#10B981',img:''},
+  {t:'Albercas',d:'Llena tu alberca de una vez: 20,000, 50,000 L o los que necesites.',m:'Sin límite de pipas',k:'alberca',c:'#38BDF8',img:''},
+  {t:'Residenciales y cotos',d:'Suministro semanal o quincenal bajo acuerdo comercial.',m:'Tarifa por convenio',k:'coto',c:'#0EA5E9',img:''},
+  {t:'Comercios y obras',d:'Volumen alto para restaurantes, hoteles, plazas y obra.',m:'Factura CFDI',k:'obra',c:'#F59E0B',img:''},
+  {t:'Entrega garantizada',d:'Cisterna al 100%, verificación y factura al instante.',m:'Servicio verificado',k:'ok',c:'#10B981',img:''}],
+ segments:[
+  {id:'hogares',kicker:'RESIDENCIAL · CISTERNAS Y ALBERCAS',title:'Hogares',desc:'Cuando se acaba el agua no puedes esperar. Pide tu pipa, sigue su ruta y recibe el servicio en tu cisterna o alberca.',bullets:['Despacho prioritario para urgencias','Desde 1 pipa hasta las que necesites','Pago por transferencia, efectivo o tarjeta'],badge:'Servicio inmediato',k:'casa',c:'#10B981',img:'',uso:'Mi casa (cisterna)',conv:false,cta:'Pedir pipa para mi casa'},
+  {id:'residenciales',kicker:'COTOS · FRACCIONAMIENTOS · CONDOMINIOS',title:'Residenciales y cotos',desc:'Estamos celebrando acuerdos comerciales con residenciales para dar un servicio y una tarifa aparte: suministro recurrente, coordinado con la administración.',bullets:['Suministro semanal o quincenal','Tarifa preferente por convenio','Factura mensual consolidada'],badge:'Acuerdo comercial',k:'coto',c:'#0EA5E9',img:'',uso:'Residencial o coto',conv:true,cta:'Solicitar acuerdo residencial'},
+  {id:'comercios',kicker:'RESTAURANTES · HOTELES · PLAZAS · OBRAS · INDUSTRIA',title:'Comercios y empresas',desc:'También firmamos acuerdos comerciales con negocios: categoría de servicio aparte, con prioridad de despacho y recordatorios automáticos de recarga.',bullets:['Prioridad de despacho','Facturación CFDI','Recordatorios de recarga por WhatsApp'],badge:'Acuerdo comercial',k:'tienda',c:'#F59E0B',img:'',uso:'Comercio o negocio',conv:true,cta:'Solicitar acuerdo comercial'}],
+ convenios:{title:'Una categoría de servicio aparte',desc:'Los clientes con acuerdo comercial entran a una categoría propia: tarifa preferente, prioridad y atención dedicada. Los descuentos y mínimos son de ejemplo y se ajustan desde el panel.',
+  steps:['1. Cotizamos tu consumo','2. Firmamos el acuerdo','3. Tarifa y prioridad activas'],
+  tiers:[{id:'res',name:'Acuerdo Residencial',target:'Cotos, fraccionamientos y condominios',discount:12,min:'4 pipas al mes',perks:['Tarifa fija por zona','Factura mensual','Recordatorio de recarga']},
+         {id:'com',name:'Acuerdo Comercial',target:'Restaurantes, hoteles, plazas, obras e industria',discount:15,min:'8 pipas al mes',perks:['Prioridad de despacho','Factura CFDI por servicio','Atención dedicada']}]},
+ fleet:[{n:'Unidad 01',driver:'Carlos',loc:'Zapopan · Av. Patria',load:100,free:0,on:true},{n:'Unidad 02',driver:'Miguel',loc:'Tlaquepaque · Niños Héroes',load:60,free:25,on:true},{n:'Unidad 03',driver:'Luis',loc:'Pozo certificado · Carga',load:35,free:0,on:true},{n:'Unidad 04',driver:'Jorge',loc:'Base Tlajomulco',load:100,free:70,on:true}],
+ orders:[{id:'AQ-101',cliente:'Familia Hernández',tipo:'Servicio único',zona:'Zapopan',litros:20000,total:6200,status:3},{id:'AQ-102',cliente:'Alberca Club Los Pinos',tipo:'Servicio único',zona:'Tlaquepaque',litros:50000,total:11400,status:1},{id:'AQ-103',cliente:'Coto Valle Imperial',tipo:'Acuerdo Residencial',zona:'Zapopan',litros:80000,total:20064,status:0}],
+ nextId:104,leads:[],notifs:[],mine:[],
+ reminders:[{n:'Restaurante La Docena - Providencia',d:6,sent:false},{n:'Coto Valle Imperial - Zapopan',d:12,sent:false},{n:'Obra Torre Sur',d:3,sent:false}]
+};
+const KEY='aq_cfg_v4';
+function load(){try{const s=localStorage.getItem(KEY);if(s){const o=JSON.parse(s);return Object.assign(structuredClone(DEF),o)}}catch(e){}return structuredClone(DEF)}
+let CFG=load();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(CFG))}catch(e){toast('No se pudo guardar: almacenamiento lleno (prueba con imágenes más ligeras)')}}
+let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.remove('hid');clearTimeout(tt);tt=setTimeout(()=>t.classList.add('hid'),2600)}
+
+/* ====== ESCENAS SVG ====== */
+let uid=0;
+function truck(x,y,s=1){return `<g transform="translate(${x},${y}) scale(${s})"><rect width="80" height="30" rx="13" fill="#1E293B" stroke="#38BDF8" stroke-width="2"/><rect x="3" y="12" width="74" height="15" rx="7" fill="#0EA5E9" opacity=".85"/><rect x="83" y="5" width="20" height="24" rx="5" fill="#06B6D4"/><circle cx="20" cy="32" r="6" fill="#0B1220" stroke="#94A3B8" stroke-width="2"/><circle cx="85" cy="32" r="6" fill="#0B1220" stroke="#94A3B8" stroke-width="2"/></g>`}
+function scene(k,c){const id='g'+(uid++);let e='';
+ if(k==='pozo')e=`<circle cx="60" cy="110" r="34" fill="${c}" opacity=".25"/><rect x="40" y="90" width="40" height="40" rx="8" fill="#1E293B" stroke="${c}" stroke-width="2"/><line class="flowl" x1="80" y1="150" x2="120" y2="190" stroke="#38BDF8" stroke-width="5"/>${truck(100,190,.9)}`;
+ if(k==='aviso')e=`<rect x="68" y="70" width="74" height="140" rx="12" fill="#0F172A" stroke="${c}" stroke-width="2.5"/><rect x="76" y="88" width="58" height="22" rx="6" fill="#10B981" opacity=".85"/><text x="82" y="103" fill="#04121F" font-size="8" font-weight="700">🚚 En camino</text><rect x="76" y="118" width="58" height="22" rx="6" fill="#0EA5E9" opacity=".85"/><text x="82" y="133" fill="#04121F" font-size="8" font-weight="700">📍 Ya llegó</text><circle cx="105" cy="196" r="4" fill="#334155"/><circle cx="150" cy="82" r="9" fill="#F59E0B"/><text x="146.5" y="86" fill="#04121F" font-size="11" font-weight="800">2</text>`;
+ if(k==='casa')e=`<path d="M45 150 L105 95 L165 150Z" fill="#1E293B" stroke="${c}" stroke-width="2"/><rect x="58" y="150" width="94" height="60" fill="#0F172A" stroke="#334155"/><rect x="88" y="170" width="34" height="40" fill="${c}" opacity=".3"/>${truck(10,225,.55)}`;
+ if(k==='alberca')e=`<rect x="25" y="110" width="160" height="90" rx="18" fill="#0C4A6E" stroke="#38BDF8" stroke-width="3"/><path d="M35 150 q18 -12 36 0 t36 0 t36 0 t30 0" fill="none" stroke="#7DD3FC" stroke-width="3"/><path d="M35 175 q18 -12 36 0 t36 0 t36 0 t30 0" fill="none" stroke="#38BDF8" stroke-width="3" opacity=".6"/>`;
+ if(k==='coto')e=[0,1,2].map(i=>`<rect x="${20+i*60}" y="${120-i*14}" width="48" height="${90+i*14}" rx="4" fill="#0F172A" stroke="#334155"/><rect x="${28+i*60}" y="${132-i*14}" width="10" height="10" fill="${c}" opacity=".6"/><rect x="${44+i*60}" y="${132-i*14}" width="10" height="10" fill="${c}" opacity=".35"/>`).join('')+`<rect x="0" y="212" width="210" height="8" fill="#1E293B"/>`;
+ if(k==='obra')e=`<rect x="30" y="100" width="6" height="110" fill="#F59E0B"/><rect x="30" y="100" width="120" height="6" fill="#F59E0B"/><line x1="140" y1="106" x2="140" y2="150" stroke="#94A3B8" stroke-width="2"/><rect x="128" y="150" width="24" height="16" fill="#F59E0B"/><rect x="60" y="175" width="110" height="35" fill="#0F172A" stroke="#334155"/>`;
+ if(k==='tienda')e=`<rect x="35" y="120" width="140" height="90" fill="#0F172A" stroke="#334155"/><path d="M30 120 h150 l-12 -28 h-126z" fill="${c}" opacity=".7"/><rect x="95" y="160" width="34" height="50" fill="${c}" opacity=".3"/>${truck(5,228,.5)}`;
+ if(k==='ok')e=`<rect x="55" y="120" width="100" height="80" rx="10" fill="#0B1220" stroke="#10B981" stroke-width="2"/><rect x="58" y="123" width="94" height="74" rx="8" fill="#0EA5E9" opacity=".8"/><circle cx="105" cy="85" r="26" fill="#10B981"/><path d="M92 85 l10 10 l18 -20" stroke="#04121F" stroke-width="6" fill="none" stroke-linecap="round"/>`;
+ const drops=[30,80,130,175].map((x,i)=>`<circle class="drop" style="animation-delay:${i*.7}s" cx="${x}" cy="20" r="3" fill="#7DD3FC"/>`).join('');
+ return `<svg viewBox="0 0 210 290" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c}" stop-opacity=".35"/><stop offset="1" stop-color="#060B14"/></linearGradient></defs><rect width="210" height="290" fill="url(#${id})"/>${drops}${e}</svg>`}
+const WAVE='<div class="wv"><svg class="wave" viewBox="0 0 400 14" preserveAspectRatio="none"><path d="M0 7 Q50 -3 100 7 T200 7 T300 7 T400 7 V14 H0Z" fill="#0EA5E9" opacity=".75"/></svg><div class="body"></div></div>';
+const media=(s)=>s.img?`<img src="${esc(s.img)}" alt="${esc(s.t||s.title)}">`:scene(s.k,s.c);
+
+/* ====== VISTA ====== */
+function setView(v){$('#client-view').classList.toggle('hid',v!=='client');$('#admin-panel-view').classList.toggle('hid',v!=='admin');$('#fab').classList.toggle('hid',v!=='client');$('#navLinks').classList.toggle('lg:flex',v==='client');
+ $$('.sw').forEach(b=>b.classList.toggle('on',b.dataset.v===v));scrollTo(0,0);if(v==='admin'){closeChat();renderAdmin();renderBell()}else{renderFront();const u=myN().filter(n=>!n.read).length;if(u)toast(`🔔 Tienes ${u} aviso(s) de tu pipa`)}}
+
+/* ====== FRONT ====== */
+let ring,cards=[],dots=[],N=7,ST_=360/7,act=-1,tx=0,ty=0,tick=false;
+function renderFront(){
+ $('#hT1').textContent=CFG.hero.t1;$('#hT2').textContent=CFG.hero.t2;$('#hSub').textContent=CFG.hero.sub;
+ $('#hZones').textContent=CFG.zones.map(z=>z.name).join(' · ');
+ $('#hStats').innerHTML=CFG.hero.stats.map(s=>`<div class="glass p-3"><div class="f font-extrabold text-xl text-[#06B6D4]">${esc(s[0])}</div>${esc(s[1])}</div>`).join('');
+ $('#tankL').textContent=CFG.pricing.tankL.toLocaleString('es-MX');
+ const cz=$('#cZona'),cur=cz.value;cz.innerHTML=CFG.zones.map(z=>`<option>${esc(z.name)}</option>`).join('');if(CFG.zones.some(z=>z.name===cur))cz.value=cur;
+ renderOrbit();renderSegs();renderConv();renderCalc();liveUI();renderBell()}
+function renderOrbit(){
+ N=CFG.scenes.length;ST_=360/N;ring=$('#ring');ring.innerHTML='';act=-1;
+ cards=CFG.scenes.map((s,i)=>{const d=document.createElement('div');d.className='oc';d.style.transform=`rotateY(${i*ST_}deg) translateZ(var(--R))`;d.innerHTML=media(s)+WAVE+`<span class="ix">${String(i+1).padStart(2,'0')}</span>`;d.onclick=()=>jump(i);ring.appendChild(d);return d});
+ $('#dots').innerHTML='';dots=CFG.scenes.map((_,i)=>{const b=document.createElement('button');b.className='dot';b.setAttribute('aria-label','Escena '+(i+1));b.onclick=()=>jump(i);$('#dots').appendChild(b);return b});upd()}
+function renderSegs(){
+ $('#segs').innerHTML=CFG.segments.map((s,i)=>`<article id="${esc(s.id)}" class="glass overflow-hidden grid md:grid-cols-2 rv">
+  <div class="mv relative min-h-[260px] ${i%2?'md:order-2':''}" style="background:#0B1220">${media({...s,t:s.title})}${WAVE.replace('height:10%','')}<span class="absolute top-3 left-3 text-[11px] font-bold px-3 py-1 rounded-full ${s.conv?'bg-[#10B981] text-[#04121F]':'bg-[#0F172A]/90 border border-[#1E293B] text-sky-200'}">${esc(s.badge)}</span></div>
+  <div class="p-6 sm:p-8 flex flex-col justify-center"><div class="text-[11px] tracking-[.18em] text-[#06B6D4] font-bold">${esc(s.kicker)}</div><h3 class="text-2xl sm:text-3xl font-extrabold mt-2">${esc(s.title)}</h3><p class="text-slate-400 mt-3 text-sm sm:text-base">${esc(s.desc)}</p>
+   <ul class="mt-4 space-y-2 text-sm">${s.bullets.map(b=>`<li class="flex gap-2"><span class="text-[#10B981]">✓</span>${esc(b)}</li>`).join('')}</ul>
+   <div class="mt-6"><button class="btn" onclick="openChat({uso:${i},conv:${s.conv}})">${esc(s.cta)}</button></div></div></article>`).join('');
+ $$('#segs .wv').forEach((w,i)=>{w.style.height='14%'});observeRv()}
+function renderConv(){
+ const C=CFG.convenios;$('#cvT').textContent=C.title;$('#cvD').textContent=C.desc;
+ $('#cvs').innerHTML=C.tiers.map((t,i)=>`<div class="glass p-6 rv"><div class="text-xs text-slate-400">${esc(t.target)}</div><h3 class="f text-xl font-extrabold mt-1">${esc(t.name)}</h3>
+  <div class="flex items-end gap-2 mt-4"><span class="f text-5xl font-extrabold text-[#10B981]">${esc(t.discount)}%</span><span class="text-sm text-slate-400 pb-2">de descuento sobre tarifa</span></div>
+  <div class="text-sm text-sky-200 mt-1">Mínimo: ${esc(t.min)}</div><ul class="mt-4 space-y-2 text-sm">${t.perks.map(p=>`<li class="flex gap-2"><span class="text-[#10B981]">✓</span>${esc(p)}</li>`).join('')}</ul>
+  <button class="btn mt-5 w-full" onclick="openChat({tier:'${esc(t.id)}'})">Solicitar este acuerdo</button></div>`).join('');
+ $('#cvSteps').innerHTML=C.steps.map(s=>`<div class="glass p-4 text-center">${esc(s)}</div>`).join('');observeRv()}
+const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('in')),{threshold:.15});
+function observeRv(){$$('.rv:not(.in)').forEach(e=>io.observe(e))}
+
+/* órbita scroll */
+const R=()=>parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--R'))||330;
+function upd(){tick=false;const sec=$('#orbita');if(!sec.offsetParent||!cards.length)return;
+ const r=sec.offsetHeight-innerHeight,p=Math.min(1,Math.max(0,(scrollY-sec.offsetTop)/r)),ang=p*(N-1)*ST_;
+ ring.style.transform=`translateZ(${-R()}px) rotateX(${ty}deg) rotateY(${-ang+tx}deg)`;
+ cards.forEach((c,i)=>{let d=Math.abs(((i*ST_-ang)%360+540)%360-180);c.style.opacity=Math.max(.12,1-d/105);c.style.filter=d>20?'blur('+Math.min(3,d/40)+'px) saturate(.7)':'none';c.querySelector('.wv').style.height=(8+Math.max(0,1-d/70)*52)+'%'});
+ setInfo(Math.round(p*(N-1)))}
+function setInfo(i){if(i===act)return;act=i;const f=$('#info'),s=CFG.scenes[i];f.classList.add('out');setTimeout(()=>{$('#iN').textContent=`ESCENA ${i+1} DE ${N}`;$('#iM').textContent=s.m;$('#iT').textContent=s.t;$('#iD').textContent=s.d;f.classList.remove('out')},180);dots.forEach((d,j)=>d.classList.toggle('on',j===i))}
+function jump(i){const sec=$('#orbita'),r=sec.offsetHeight-innerHeight;scrollTo({top:sec.offsetTop+r*(i/(N-1)),behavior:'smooth'})}
+addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(upd)}},{passive:true});addEventListener('resize',upd);
+$('#stage').addEventListener('pointermove',e=>{const b=e.currentTarget.getBoundingClientRect();tx=((e.clientX-b.left)/b.width-.5)*14;ty=-((e.clientY-b.top)/b.height-.5)*10;upd()});
+
+/* ====== CALCULADORA ====== */
+const CS={n:1,L:0};
+function calc(n,zn,o={}){const z=CFG.zones.find(x=>x.name===zn)||CFG.zones[0],P=CFG.pricing,sub=n*z.price,vd=n>=P.volFrom?sub*P.volPct/100:0,cv=o.tier?(sub-vd)*o.tier.discount/100:0,pri=(!o.tier&&['Cisterna','Alberca'].includes(o.uso||'Cisterna'))?P.priorityFee:0;return{z,n,sub,vd,cv,pri,total:sub-vd-cv+pri,L:n*P.tankL}}
+function renderCalc(){const n=CS.n,P=CFG.pricing,L=n*P.tankL,q=calc(n,$('#cZona').value),lvl=Math.min(1,Math.max(.08,n/10));
+ $('#tw').style.transform=`translateY(${(1-lvl)*260}px)`;$('#cN').textContent=n+(n===1?' pipa':' pipas');$('#cSl').value=Math.min(30,n);
+ const el=$('#cL'),from=CS.L,t0=performance.now();CS.L=L;(function s(t){const k=Math.min(1,(t-t0)/700),v=from+(L-from)*(1-Math.pow(1-k,3));el.textContent=Math.round(v).toLocaleString('es-MX');if(k<1)requestAnimationFrame(s)})(t0);
+ const shown=Math.min(n,10);$('#pipas').innerHTML=Array.from({length:shown},(_,i)=>`<svg viewBox="0 0 44 22" width="40" style="animation:pl 2s ${i*.15}s infinite"><rect x="1" y="2" width="30" height="14" rx="6" fill="#0EA5E9" stroke="#38BDF8"/><rect x="33" y="5" width="9" height="11" rx="2" fill="#06B6D4"/><circle cx="9" cy="18" r="3" fill="#0B1220" stroke="#94A3B8"/><circle cx="36" cy="18" r="3" fill="#0B1220" stroke="#94A3B8"/></svg>`).join('')+(n>10?`<span class="text-sm text-[#06B6D4] font-bold self-center">+${n-10}</span>`:'');
+ $('#cEq').innerHTML=[[Math.round(L/1100)||'<1','tinacos de 1,100 L'],[(L/30000).toFixed(1),'albercas de 30,000 L'],[Math.max(1,Math.round(L/600)),'días de agua para una familia']].map(e=>`<div class="glass p-2"><div class="f text-lg font-extrabold text-[#06B6D4]">${e[0]}</div><div class="text-[10px] text-slate-400 leading-tight">${e[1]}</div></div>`).join('');
+ const pl=plan(n,q.z.eta);$('#cHint').textContent=q.z.base?'Zona base: tarifa más baja y llegada más rápida.':'';$('#cTot').textContent=fmt(q.total);$('#cEta').textContent=`Primera pipa en ~${pl.first} min · ${libres()} de ${onUnits().length} unidades libres`}
+function setN(n){CS.n=Math.max(1,Math.min(200,Math.round(n)||1));renderCalc()}
+[[1,'1 pipa'],[2,'2 pipas'],[5,'5 pipas'],[8,'8 pipas'],[20,'20 pipas']].forEach(([n,t])=>{const b=document.createElement('button');b.className='chip';b.type='button';b.textContent=t;b.onclick=()=>{$('#cCust').value='';setN(n)};$('#cChips').appendChild(b)});
+$('#cSl').oninput=e=>{$('#cCust').value='';setN(+e.target.value)};$('#cCust').oninput=e=>setN(+e.target.value);$('#cZona').onchange=renderCalc;
+function reserveFromCalc(){openChat({n:CS.n,zona:$('#cZona').value})}
+
+/* ====== FLOTA EN VIVO (simulada) ====== */
+const onUnits=()=>CFG.fleet.filter(f=>f.on);
+const libres=()=>onUnits().filter(f=>f.free===0).length;
+function plan(n,eta){const U=CFG.fleet.map((f,i)=>({i,f})).filter(x=>x.f.on);if(!U.length)return{first:240,last:240+(n-1)*150,idx:[]};
+ const t=U.map(x=>x.f.free),idx=[];let first=1e9,last=0;for(let i=0;i<n;i++){const k=t.indexOf(Math.min(...t)),at=t[k]+eta;first=Math.min(first,at);last=Math.max(last,at);t[k]+=150;idx.push(U[k].i)}return{first,last,idx}}
+function liveUI(){$('#chatLive').textContent=`En vivo · ${libres()} de ${onUnits().length} pipas libres`;if(!$('#client-view').classList.contains('hid'))renderCalcEta()}
+function renderCalcEta(){const q=calc(CS.n,$('#cZona').value),pl=plan(CS.n,q.z.eta);$('#cEta').textContent=`Primera pipa en ~${pl.first} min · ${libres()} de ${onUnits().length} unidades libres`}
+setInterval(()=>{CFG.fleet.forEach(f=>{if(!f.on)return;if(f.free>0)f.free=Math.max(0,f.free-5);else if(Math.random()<.1)f.free=40+Math.floor(Math.random()*50)});liveUI();if(ADM.tab==='resumen'&&!$('#admin-panel-view').classList.contains('hid'))renderKpis()},6000);
+
+/* ====== AGENTE ====== */
+const AGENT_URL=''; /* Conecta aquí tu función (p. ej. Edge Function): recibe {messages,state,fleet} y responde {reply,state?} */
+const USOS={'Residencial / Coto':['coto','residencial','condominio','fraccionamiento'],'Cisterna':['cisterna','tinaco','casa','hogar'],'Alberca':['alberca','piscina'],'Comercio':['comercio','restaurante','hotel','negocio','plaza','tienda','empresa','industria','gasolinera'],'Obra':['obra','construccion']};
+const BUS=['Residencial / Coto','Comercio','Obra'];
+const log=$('#log'),ci=$('#ci');let S={},step='',hist=[];
+function say(t,me){const d=document.createElement('div');d.className='msg '+(me?'me':'bot');d.textContent=t;log.appendChild(d);log.scrollTop=log.scrollHeight;return d}
+function setChips(a){const c=$('#chips');c.innerHTML='';a.forEach(t=>{const b=document.createElement('button');b.className='chip';b.type='button';b.textContent=t;b.onclick=()=>handle(t);c.appendChild(b)})}
+function openChat(p){$('#chat').classList.remove('hid');$('#chat').classList.add('flex');$('#fab').classList.add('hid');if(p||!log.children.length)start(p);setTimeout(()=>ci.focus(),50)}
+function closeChat(){$('#chat').classList.add('hid');$('#chat').classList.remove('flex');if(!$('#client-view').classList.contains('hid'))$('#fab').classList.remove('hid')}
+function tierFor(uso){const id=uso==='Residencial / Coto'?'res':'com';return CFG.convenios.tiers.find(t=>t.id===id)||CFG.convenios.tiers[0]}
+function start(p={}){log.innerHTML='';S={};step='';hist=[];
+ if(typeof p.uso==='number'){const s=CFG.segments[p.uso];const m=norm(s.uso);for(const u in USOS)if(USOS[u].some(k=>m.includes(k))){S.uso=u;break}if(p.conv===false)S.conv=false;if(p.conv===true)S.conv=true}
+ if(p.tier){const t=CFG.convenios.tiers.find(x=>x.id===p.tier);S.uso=p.tier==='res'?'Residencial / Coto':'Comercio';S.conv=true;S.tierId=p.tier}
+ if(p.n)S.n=p.n;if(p.zona)S.zona=p.zona;
+ say(`¡Hola! Soy el agente de AquaPipas 💧\nTe cotizo y reservo tu pipa. Ahora mismo hay ${libres()} de ${onUnits().length} unidades libres.`+(S.n?`\n\nVeo que quieres ${S.n} pipa(s) (${(S.n*CFG.pricing.tankL).toLocaleString('es-MX')} L).`:''));next()}
+function extract(t){const l=norm(t).replace(/(\d),(\d{3})/g,'$1$2');
+ if(!S.uso||step==='uso'){for(const u in USOS)if(USOS[u].some(k=>l.includes(k))){S.uso=u;break}}
+ const zone=CFG.zones.find(z=>(z.keys+','+z.name).split(',').some(k=>{k=norm(k.trim());return k&&l.includes(k)}));if(zone&&(!S.zona||step==='zona'))S.zona=zone.name;
+ if(!S.n||step==='vol'){const m=l.match(/(\d+(?:\.\d+)?)\s*(mil)?\s*(litros?|lts?|pipas?|viajes?|l)?(?![a-z])/);if(m){let v=parseFloat(m[1]);if(m[2])v*=1000;const u=m[3]||'';let n=0;
+  if(/^(pipa|viaje)/.test(u))n=Math.ceil(v);else if(/^(l|lt)/.test(u)||v>=1000)n=Math.ceil(v/CFG.pricing.tankL);else if(step==='vol')n=Math.ceil(v);
+  if(n>0){S.n=Math.min(200,n);S.quoted=0}}}}
+function next(){
+ if(!S.uso){step='uso';say('¿Para qué necesitas el agua?');setChips(['Mi casa (cisterna)','Alberca','Residencial o coto','Comercio o negocio','Obra']);return}
+ if(!S.n){step='vol';say('¿Cuánta agua? Dime pipas o litros. Sin límite: 1 pipa = '+CFG.pricing.tankL.toLocaleString('es-MX')+' L.');setChips(['1 pipa','2 pipas','5 pipas','8 pipas']);return}
+ if(!S.zona){step='zona';say('¿En qué zona estás?');setChips(CFG.zones.map(z=>z.name));return}
+ if(BUS.includes(S.uso)&&S.conv===undefined){step='conv';const t=tierFor(S.uso);say(`Para ${S.uso==='Residencial / Coto'?'residenciales':'negocios y obras'} tenemos acuerdo comercial: ${t.name}, ${t.discount}% de descuento con mínimo de ${t.min}. ¿Cómo prefieres cotizar?`);setChips(['Servicio único','Acuerdo comercial']);return}
+ if(!S.quoted){S.quoted=1;say(quoteText())}
+ if(!S.nom){step='nom';say('Para reservar, ¿a nombre de quién (persona o empresa)?');setChips([]);return}
+ if(!S.wa){step='wa';say('¿Cuál es tu WhatsApp (10 dígitos)?');return}
+ if(!S.dir){step='dir';say('¿Colonia y dirección exacta de entrega?');return}
+ step='ok';say(`Confirmo: ${S.n} pipa(s) para ${S.nom} en ${S.dir}, ${S.zona}. Total ${fmt(curQ().total)}. ¿Reservo ahora?`);setChips(['Sí, reservar','Cambiar volumen','Cambiar zona'])}
+const curTier=()=>S.conv?(CFG.convenios.tiers.find(t=>t.id===S.tierId)||tierFor(S.uso)):null;
+const curQ=()=>calc(S.n,S.zona,{tier:curTier(),uso:S.uso});
+function quoteText(){const q=curQ(),pl=plan(S.n,q.z.eta);S.pl=pl;S.eta=pl.first;const t=curTier();
+ return `Cotización lista ✅\n• ${q.n} pipa(s) · ${q.L.toLocaleString('es-MX')} L\n• Zona: ${q.z.name}\n• Llegada de la 1.ª pipa: ~${pl.first} min\n• Entrega completa: ~${pl.last} min\n`+(q.vd?`• Desc. por volumen: -${fmt(q.vd)}\n`:'')+(q.cv?`• ${t.name} ${t.discount}%: -${fmt(q.cv)}\n`:'')+(q.pri?`• Despacho prioritario: ${fmt(q.pri)}\n`:'')+`• TOTAL: ${fmt(q.total)}\n\nDisponibilidad en vivo: ${libres()} de ${onUnits().length} unidades libres.`}
+async function handle(t){t=t.trim();if(!t)return;say(t,1);ci.value='';hist.push({role:'user',content:t});
+ if(AGENT_URL){try{const r=await fetch(AGENT_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:hist,state:S,fleet:CFG.fleet})});const j=await r.json();say(j.reply);hist.push({role:'assistant',content:j.reply});if(j.state)S=j.state;return}catch(e){}}
+ const l=norm(t);
+ if(/mi pedido|estatus|donde va|rastre|ubicacion/.test(l)){say('Te avisamos por WhatsApp cuando tu pipa salga hacia tu domicilio y cuando esté llegando. Esos avisos también aparecen en la campanita 🔔 de la página.');setTimeout(next,300);return}
+ if(/disponib|hay pipas|libres/.test(l)){say(`Ahora mismo hay ${libres()} de ${onUnits().length} unidades libres. ${libres()?'Puedo despachar de inmediato.':'La próxima queda libre en ~'+Math.min(...onUnits().map(f=>f.free))+' min.'}`)}
+ else if(step==='conv'){if(/acuerdo|conv|comercial/.test(l)){S.conv=true;S.tierId=tierFor(S.uso).id;S.quoted=0}else if(/unico|solo|no|una vez/.test(l)){S.conv=false;S.quoted=0}else{say('¿Servicio único o acuerdo comercial?');return}}
+ else if(step==='nom')S.nom=t;
+ else if(step==='wa'){const ph=t.replace(/\D/g,'');if(ph.length>=10)S.wa=ph.slice(-10);else{say('Necesito 10 dígitos para tu WhatsApp.');return}}
+ else if(step==='dir')S.dir=t;
+ else if(step==='ok'){if(/^(si|reserv|ok|dale|confirm|claro)/.test(l)){book();return}if(/volumen|cantidad/.test(l)){S.n=0;S.quoted=0}else if(/zona/.test(l)){S.zona='';S.quoted=0}else{say('Responde "Sí, reservar" para confirmar o dime qué cambiar.');return}}
+ else extract(t);
+ setTimeout(next,300)}
+function book(){const q=curQ(),t=curTier(),id='AQ-'+(CFG.nextId++);(S.pl.idx||[]).forEach(k=>CFG.fleet[k].free+=150);
+ CFG.orders.push({id,cliente:S.nom,tipo:t?t.name:'Servicio único',zona:S.zona,litros:q.L,total:q.total,status:0,dir:S.dir,wa:S.wa,uso:S.uso});
+ if(t)CFG.leads.push({id,cliente:S.nom,wa:S.wa,tier:t.name,zona:S.zona,uso:S.uso,estado:'Nuevo'});
+ CFG.mine.push(id);save();liveUI();renderBell();
+ const msg=`Hola AquaPipas, pedido ${id}: ${q.n} pipa(s) en ${S.zona}. Total ${fmt(q.total)}. ${S.nom}, ${S.dir}.`;
+ const d=say(`¡Pedido #${id} confirmado! 🎉\nUna unidad fue asignada y llega en ~${S.eta} min. Te contactamos al ${S.wa}.${t?'\nTambién registramos tu solicitud de '+t.name+'.':''}\nTe avisaremos por WhatsApp cuando tu pipa salga y cuando esté llegando, para que estés listo para recibirla.\n\n`);
+ const a=document.createElement('a');a.href='https://wa.me/523300000000?text='+encodeURIComponent(msg);a.target='_blank';a.rel='noopener';a.className='btn';a.style.cssText='font-size:.8rem;padding:.5rem .9rem';a.textContent='Enviar resumen por WhatsApp';d.appendChild(a);
+ S={};step='';setChips(['Hacer otro pedido'])}
+$('#cf').onsubmit=e=>{e.preventDefault();const v=ci.value.trim();if(/^hacer otro/i.test(v))return start();handle(v)};
+const _h=handle;handle=function(t){if(/^hacer otro pedido$/i.test(t.trim())){return start()}return _h(t)};
+
+/* ====== ADMIN ====== */
+/* avisos al cliente (simulados): "en camino", "llegó", "completado" */
+const myN=()=>CFG.notifs.filter(n=>CFG.mine.includes(n.order));
+function renderBell(){const m=myN(),un=m.filter(n=>!n.read).length,cv=!$('#client-view').classList.contains('hid');
+ $('#bell').classList.toggle('hid',!cv||!CFG.mine.length);$('#bellN').textContent=un||'';$('#bellN').classList.toggle('hid',!un);
+ $('#np').innerHTML=m.length?m.slice().reverse().map(n=>`<div class="py-2 border-b border-[#1E293B] last:border-0"><div class="text-[11px] text-[#10B981]">WhatsApp · AquaPipas · ${esc(n.time)}</div><div>${esc(n.msg)}</div></div>`).join(''):'<p class="text-slate-400">Aquí verás los avisos de tu pedido: cuando tu pipa salga y cuando esté llegando.</p>'}
+function toggleBell(){const p=$('#np');p.classList.toggle('hid');if(!p.classList.contains('hid')){CFG.notifs.forEach(n=>{if(CFG.mine.includes(n.order))n.read=true});save();renderBell()}}
+function notify(o){const eta=(CFG.zones.find(z=>z.name===o.zona)||{}).eta||90,M={1:`🚚 Tu pipa ${o.id} va en camino. Llegada estimada en ~${eta} min. Deja lista tu cisterna.`,2:`📍 Tu pipa ${o.id} ya llegó. Por favor sal a recibirla.`,3:`✅ Servicio ${o.id} completado. Gracias por tu confianza.`};
+ CFG.notifs.push({order:o.id,msg:M[o.status],time:new Date().toLocaleTimeString('es-MX',{hour:'2-digit',minute:'2-digit'}),read:false});save();toast(`Aviso de WhatsApp enviado al cliente (simulado) · ${o.id}`)}
+/* modelo de costos por zona */
+function zCost(z){const C=CFG.cost,rt=2*z.km,hrs=(C.fixMin+rt/z.speed*60)/60,diesel=rt/C.kmpl*C.diesel,labor=hrs*C.labor,wear=rt*C.wear,sub=C.water+C.fixedTrip+diesel+labor+wear,over=sub*C.over/100,cost=sub+over,sug=Math.round(cost/(1-C.margin/100)/C.round)*C.round;return{min:Math.round(hrs*60),water:C.water,fixed:C.fixedTrip,diesel,labor,wear,over,cost,util:sug-cost,sug}}
+function renderZoneTable(){const t=$('#zt');if(!t)return;t.innerHTML=CFG.zones.map(z=>{const c=zCost(z),mg=z.price?Math.round((z.price-c.cost)/z.price*100):0;return `<tr class="border-t border-[#1E293B]"><td class="font-semibold">${esc(z.name)}${z.base?' ⭐':''}</td><td>${c.min} min</td><td>${fmt(c.water)}</td><td>${fmt(c.fixed)}</td><td>${fmt(c.diesel)}</td><td>${fmt(c.labor)}</td><td>${fmt(c.wear)}</td><td>${fmt(c.over)}</td><td>${fmt(c.util)}</td><td class="text-[#0EA5E9] font-bold">${fmt(c.sug)}</td><td class="font-bold">${fmt(z.price)}</td><td class="${mg<20?'text-amber-400':'text-[#10B981]'}">${mg}%</td></tr>`}).join('')}
+const ADM={tab:'resumen'};
+const TABS=[['resumen','Resumen y pedidos'],['contenido','Contenido'],['segmentos','Segmentos'],['convenios','Acuerdos'],['zonas','Zonas y precios'],['flota','Flota'],['recordatorios','Recordatorios']];
+const F=(label,p,o={})=>{const v=getP(CFG,p);return `<label class="fl"><span>${label}</span>${o.area?`<textarea class="inp" rows="${o.rows||3}" data-p="${p}" ${o.arr?'data-arr':''}>${esc(o.arr?v.join('\n'):v)}</textarea>`:`<input class="inp" ${o.num?'type="number" data-num':''} data-p="${p}" value="${esc(v)}">`}</label>`};
+const IMG=(label,p)=>{const v=getP(CFG,p);return `<div class="fl"><span>${label}</span><div class="flex gap-2 items-center flex-wrap">${v?`<img src="${esc(v)}" class="w-14 h-14 object-cover rounded-lg border border-[#1E293B]" alt="">`:`<div class="w-14 h-14 rounded-lg border border-dashed border-[#334155] grid place-items-center text-[10px] text-slate-500">sin imagen</div>`}<input type="file" accept="image/*" data-img="${p}" class="text-xs max-w-[190px]"><button type="button" class="chip" data-clr="${p}">Quitar</button></div></div>`};
+function renderAdmin(){$('#tabs').innerHTML=TABS.map(t=>`<button class="tabb ${ADM.tab===t[0]?'on':''}" data-tab="${t[0]}">${t[1]}</button>`).join('');
+ const B=$('#adminBody');
+ if(ADM.tab==='resumen')B.innerHTML=`<div id="kpis" class="grid grid-cols-2 lg:grid-cols-4 gap-3"></div><div class="glass p-4 mt-4"><h3 class="font-bold mb-3">Pedidos en vivo</h3><div class="overflow-x-auto"><table class="w-full text-sm" style="min-width:820px"><thead class="text-xs text-slate-400"><tr><th>Folio</th><th>Cliente</th><th>Tipo</th><th>Zona</th><th>Volumen</th><th>Total</th><th>Estatus</th></tr></thead><tbody id="tb"></tbody></table></div></div>`,renderKpis(),renderOrders();
+ if(ADM.tab==='contenido')B.innerHTML=`<div class="glass p-4 space-y-3"><h3 class="font-bold">Portada</h3>${F('Título línea 1','hero.t1')}${F('Título línea 2 (degradado)','hero.t2')}${F('Subtítulo','hero.sub',{area:1})}<div class="grid sm:grid-cols-3 gap-3">${CFG.hero.stats.map((_,i)=>F('Indicador '+(i+1)+' · cifra',`hero.stats.${i}.0`)+F('Texto',`hero.stats.${i}.1`)).join('')}</div></div>
+  <div class="glass p-4 mt-4 space-y-4"><h3 class="font-bold">Escenas de la órbita</h3>${CFG.scenes.map((s,i)=>`<div class="border border-[#1E293B] rounded-xl p-3 space-y-2"><div class="text-xs text-[#06B6D4] font-bold">ESCENA ${i+1}</div><div class="grid sm:grid-cols-2 gap-2">${F('Título',`scenes.${i}.t`)}${F('Dato clave',`scenes.${i}.m`)}</div>${F('Descripción',`scenes.${i}.d`,{area:1,rows:2})}${IMG('Imagen (reemplaza la ilustración)',`scenes.${i}.img`)}</div>`).join('')}</div>`;
+ if(ADM.tab==='segmentos')B.innerHTML=CFG.segments.map((s,i)=>`<div class="glass p-4 mb-4 space-y-2"><h3 class="font-bold">${esc(s.title)}</h3><div class="grid sm:grid-cols-2 gap-2">${F('Título',`segments.${i}.title`)}${F('Etiqueta superior',`segments.${i}.kicker`)}${F('Insignia',`segments.${i}.badge`)}${F('Texto del botón',`segments.${i}.cta`)}</div>${F('Descripción',`segments.${i}.desc`,{area:1})}${F('Puntos (uno por línea)',`segments.${i}.bullets`,{area:1,arr:1})}${IMG('Imagen',`segments.${i}.img`)}<label class="flex items-center gap-2 text-sm"><input type="checkbox" data-chk="segments.${i}.conv" ${s.conv?'checked':''}> Es acuerdo comercial (insignia verde)</label></div>`).join('');
+ if(ADM.tab==='convenios')B.innerHTML=`<div class="glass p-4 space-y-2"><h3 class="font-bold">Sección de acuerdos</h3>${F('Título','convenios.title')}${F('Descripción','convenios.desc',{area:1})}${F('Pasos (uno por línea)','convenios.steps',{area:1,arr:1})}</div>`+CFG.convenios.tiers.map((t,i)=>`<div class="glass p-4 mt-4 space-y-2"><h3 class="font-bold">${esc(t.name)}</h3><div class="grid sm:grid-cols-2 gap-2">${F('Nombre',`convenios.tiers.${i}.name`)}${F('Dirigido a',`convenios.tiers.${i}.target`)}${F('Descuento %',`convenios.tiers.${i}.discount`,{num:1})}${F('Mínimo',`convenios.tiers.${i}.min`)}</div>${F('Beneficios (uno por línea)',`convenios.tiers.${i}.perks`,{area:1,arr:1})}</div>`).join('')+`<div class="glass p-4 mt-4"><h3 class="font-bold mb-3">Solicitudes recibidas del agente</h3>${CFG.leads.length?`<div class="overflow-x-auto"><table class="w-full text-sm"><thead class="text-xs text-slate-400"><tr><th>Folio</th><th>Cliente</th><th>WhatsApp</th><th>Acuerdo</th><th>Zona</th></tr></thead><tbody>${CFG.leads.map(l=>`<tr class="border-t border-[#1E293B]"><td>${esc(l.id)}</td><td>${esc(l.cliente)}</td><td>${esc(l.wa)}</td><td>${esc(l.tier)}</td><td>${esc(l.zona)}</td></tr>`).join('')}</tbody></table></div>`:'<p class="text-sm text-slate-400">Aún no hay solicitudes. Crea una desde la Vista Cliente con el agente.</p>'}</div>`;
+ if(ADM.tab==='zonas')B.innerHTML=`<div class="glass p-4"><h3 class="font-bold">Modelo de costos por pipa (${CFG.pricing.tankL.toLocaleString('es-MX')} L)</h3><p class="text-[11px] text-slate-400 mt-1">Supuestos de ejemplo para calcular un precio sugerido. Sustitúyelos por tus costos reales. El diésel está en cerca de $27/L, el promedio nacional reportado por Profeco en noviembre de 2026.</p><div class="grid grid-cols-2 sm:grid-cols-5 gap-2 mt-3">${F('Llenado de agua $/pipa','cost.water',{num:1})}${F('Costo fijo por viaje $','cost.fixedTrip',{num:1})}${F('Diésel $/L','cost.diesel',{num:1})}${F('Rendimiento km/L','cost.kmpl',{num:1})}${F('Desgaste $/km','cost.wear',{num:1})}${F('Operador y ayudante $/h','cost.labor',{num:1})}${F('Carga y descarga (min)','cost.fixMin',{num:1})}${F('Gastos generales %','cost.over',{num:1})}${F('Utilidad objetivo %','cost.margin',{num:1})}${F('Redondear a $','cost.round',{num:1})}</div><p class="text-[11px] text-slate-500 mt-2">El costo fijo por viaje cubre seguro, permisos, sanitizado y financiamiento de la unidad.</p></div>
+<div class="glass p-4 mt-4"><div class="flex justify-between items-center mb-3 flex-wrap gap-2"><h3 class="font-bold">Zonas de servicio</h3><div class="flex gap-2"><button class="chip" data-act="applycost">Aplicar precios sugeridos</button><button class="chip" data-act="addzone">+ Agregar zona</button></div></div><div class="space-y-3">${CFG.zones.map((z,i)=>`<div class="grid grid-cols-2 sm:grid-cols-[1.3fr_.7fr_.7fr_.7fr_.8fr_1.6fr_auto_auto] gap-2 items-end">${F('Zona',`zones.${i}.name`)}${F('Km (ida)',`zones.${i}.km`,{num:1})}${F('Km/h',`zones.${i}.speed`,{num:1})}${F('ETA min',`zones.${i}.eta`,{num:1})}${F('Precio $',`zones.${i}.price`,{num:1})}${F('Palabras clave',`zones.${i}.keys`)}<label class="text-xs flex items-center gap-1 pb-2"><input type="checkbox" data-chk="zones.${i}.base" ${z.base?'checked':''}>Base</label><button class="chip" data-act="delzone" data-i="${i}">Quitar</button></div>`).join('')}</div></div>
+<div class="glass p-4 mt-4"><h3 class="font-bold mb-3">Desglose por zona (por pipa)</h3><div class="overflow-x-auto"><table class="w-full text-xs" style="min-width:900px"><thead class="text-slate-400"><tr><th>Zona</th><th>Tiempo</th><th>Agua</th><th>Fijo</th><th>Diésel</th><th>Operador</th><th>Desgaste</th><th>Gastos</th><th>Utilidad</th><th>Sugerido</th><th>Precio actual</th><th>Margen</th></tr></thead><tbody id="zt"></tbody></table></div><p class="text-[11px] text-slate-500 mt-3">Distancias y velocidades son estimaciones desde la zona del aeropuerto, no mediciones. Aeropuerto (≈$1,800), Guadalajara (≈$2,500) y Zapopan (≈$3,000) vienen de tus referencias; las demás zonas salen del modelo.</p></div><div class="glass p-4 mt-4"><h3 class="font-bold mb-3">Parámetros generales</h3><div class="grid grid-cols-2 sm:grid-cols-4 gap-2">${F('Litros por pipa','pricing.tankL',{num:1})}${F('Desc. volumen desde (pipas)','pricing.volFrom',{num:1})}${F('Desc. volumen %','pricing.volPct',{num:1})}${F('Despacho prioritario $','pricing.priorityFee',{num:1})}</div></div>`,renderZoneTable();
+ if(ADM.tab==='flota')B.innerHTML=`<div class="grid sm:grid-cols-2 gap-4">${CFG.fleet.map((f,i)=>`<div class="glass p-4 space-y-2"><div class="flex justify-between"><b>${esc(f.n)}</b><label class="text-xs flex items-center gap-1"><input type="checkbox" data-chk="fleet.${i}.on" ${f.on?'checked':''}> En servicio</label></div><div class="grid grid-cols-2 gap-2">${F('Chofer',`fleet.${i}.driver`)}${F('Carga %',`fleet.${i}.load`,{num:1})}</div>${F('Ubicación',`fleet.${i}.loc`)}</div>`).join('')}</div><p class="text-[11px] text-slate-500 mt-3">Las unidades apagadas no cuentan en la disponibilidad que ve el cliente ni el agente.</p>`;
+ if(ADM.tab==='recordatorios')B.innerHTML=`<div class="glass p-4"><h3 class="font-bold mb-3">Recordatorios inteligentes B2B</h3><div class="space-y-3">${CFG.reminders.map((r,i)=>`<div class="flex items-center justify-between gap-3 bg-[#0B1220] border border-[#1E293B] rounded-xl p-3"><div><div class="text-sm font-semibold">${esc(r.n)}</div><div class="text-xs ${r.d>=9?'text-amber-400':'text-slate-400'}">Última carga hace ${r.d} días</div></div><button class="chip" data-act="remind" data-i="${i}">${r.sent?'Enviado ✓':'Enviar recordatorio WhatsApp'}</button></div>`).join('')}</div><p class="text-[11px] text-slate-500 mt-3">Simulado: en producción enviaría el mensaje por la API de WhatsApp.</p></div>`}
+function renderKpis(){const el=$('#kpis');if(!el)return;const O=CFG.orders,lit=30000+O.filter(o=>o.status===3).reduce((a,o)=>a+o.litros,0),ing=O.reduce((a,o)=>a+o.total,0),on=onUnits(),busy=on.filter(f=>f.free>0).length,conv=9+CFG.leads.length;
+ el.innerHTML=[['Litros entregados hoy',lit.toLocaleString('es-MX')+' L','#0EA5E9'],['Ingresos estimados',fmt(ing),'#10B981'],['Unidades en servicio',busy+' de '+on.length,'#06B6D4'],['Clientes con acuerdo',conv,'#0EA5E9']].map(k=>`<div class="glass p-4"><div class="text-xs text-slate-400">${k[0]}</div><div class="f text-xl sm:text-2xl font-extrabold mt-1" style="color:${k[2]}">${k[1]}</div></div>`).join('')}
+function renderOrders(){const tb=$('#tb');if(!tb)return;tb.innerHTML=CFG.orders.slice().reverse().map(o=>`<tr class="border-t border-[#1E293B]"><td class="font-bold text-[#0EA5E9]">${esc(o.id)}</td><td>${esc(o.cliente)}</td><td>${esc(o.tipo)}</td><td>${esc(o.zona)}</td><td>${o.litros.toLocaleString('es-MX')} L (${Math.ceil(o.litros/CFG.pricing.tankL)} viaje${o.litros>CFG.pricing.tankL?'s':''})</td><td>${fmt(o.total)}</td><td><select class="inp" style="padding:.3rem .5rem" data-st="${esc(o.id)}">${ST.map((s,i)=>`<option value="${i}" ${i===o.status?'selected':''}>${s}</option>`).join('')}</select></td></tr>`).join('')}
+let rt;const B=$('#adminBody');
+B.addEventListener('input',e=>{const el=e.target,p=el.dataset.p;if(!p)return;let v=el.value;if('num' in el.dataset)v=parseFloat(v)||0;if('arr' in el.dataset)v=v.split('\n').map(s=>s.trim()).filter(Boolean);setP(CFG,p,v);save();if(/^(cost|zones)\./.test(p))renderZoneTable();clearTimeout(rt);rt=setTimeout(renderFront,200)});
+B.addEventListener('change',e=>{const el=e.target;
+ if(el.dataset.chk){setP(CFG,el.dataset.chk,el.checked);save();renderFront();return}
+ if(el.dataset.st){const o=CFG.orders.find(x=>x.id===el.dataset.st);o.status=+el.value;save();renderKpis();if(o.status>=1)notify(o);else toast(`${o.id} → ${ST[o.status]}`);return}
+ if(el.dataset.img&&el.files[0]){const p=el.dataset.img;compress(el.files[0],url=>{setP(CFG,p,url);save();renderFront();renderAdmin();toast('Imagen actualizada')})}});
+B.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.clr){setP(CFG,b.dataset.clr,'');save();renderFront();renderAdmin()}
+ if(b.dataset.act==='addzone'){CFG.zones.push({name:'Nueva zona',km:20,speed:26,price:2400,eta:100,keys:'nueva'});save();renderFront();renderAdmin()}
+ if(b.dataset.act==='applycost'){CFG.zones.forEach(z=>z.price=zCost(z).sug);save();renderFront();renderAdmin();toast('Precios sugeridos aplicados')}
+ if(b.dataset.act==='delzone'){if(CFG.zones.length>1){CFG.zones.splice(+b.dataset.i,1);save();renderFront();renderAdmin()}else toast('Debe quedar al menos una zona')}
+ if(b.dataset.act==='remind'){const r=CFG.reminders[+b.dataset.i];r.sent=true;save();toast('Recordatorio enviado a '+r.n);renderAdmin()}});
+$('#tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b){ADM.tab=b.dataset.tab;renderAdmin()}});
+function compress(file,cb){const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const M=800,s=Math.min(1,M/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);cb(c.toDataURL('image/jpeg',.78))};im.src=r.result};r.readAsDataURL(file)}
+function resetDemo(){try{localStorage.removeItem(KEY)}catch(e){}CFG=structuredClone(DEF);renderFront();renderAdmin();toast('Demo restablecida')}
+
+renderFront();observeRv();upd();
+</script>
+</body>
+</html>
