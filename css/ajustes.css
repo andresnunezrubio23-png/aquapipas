@@ -1,0 +1,70 @@
+/* Ajustes finales. Se carga al último para ganar a los estilos base de utilidades.css. */
+.ico{width:1.25em;height:1.25em;flex:none;display:inline-block;vertical-align:-.25em}
+[data-ico]{display:inline-flex}
+.logo{display:inline-flex;align-items:center;gap:.4rem}
+.logo .gota{width:1.45em;height:1.45em}
+.h2{font-size:clamp(2rem,4.4vw,3.1rem);line-height:1.08;font-weight:800;text-wrap:balance}
+.sec{padding-block:clamp(4rem,9vw,6.5rem)}
+.kick,.cap .step{letter-spacing:.04em;text-transform:none;font-size:.9rem;font-weight:600}
+.kick{color:#5CCBEE}
+.bx{border-radius:1.25rem}
+a[data-wa] .ico{width:1.35em;height:1.35em}
+summary{display:flex}
+details p{max-width:62ch}
+.final .wtr{width:100%}
+
+/* Recorrido: el texto siempre va sobre un fondo oscuro propio */
+.cap:before{content:'';position:absolute;z-index:-1;left:0;bottom:0;top:-7rem;width:100vw;pointer-events:none;background:linear-gradient(180deg,rgba(4,8,15,0),rgba(4,8,15,.62) 32%,rgba(4,8,15,.86))}
+@media(min-width:768px){.cap:before{width:62rem;-webkit-mask-image:linear-gradient(90deg,#000 45%,transparent);mask-image:linear-gradient(90deg,#000 45%,transparent)}}
+.cap h1,.cap h2{text-wrap:balance}
+.cap p{color:#DCE5EE}
+.meter .lbl,.meter .rows span,.ok,.route .rst{letter-spacing:.02em;text-transform:none;font-size:.85rem}
+.ios .ic{background:#E8F6FC}.ios .ic .ico{width:24px;height:24px}
+.hint{letter-spacing:.06em;font-size:.75rem}
+
+/* Calculadora */
+.tic{display:block;height:1.6rem;color:#7DD3FC}.tic .ico{width:1.6rem;height:1.6rem}
+.urg{display:flex;gap:.6rem;align-items:flex-start;margin-top:.9rem;font-size:.88rem;color:#CBD5E1;cursor:pointer;line-height:1.35}
+.urg input{width:20px;height:20px;flex:none;accent-color:#0EA5E9}
+.chip{padding:.55rem .95rem;font-size:.86rem}
+
+/* Botones fijos: contacto siempre a la mano */
+#fab{position:fixed;z-index:40;right:20px;bottom:calc(20px + env(safe-area-inset-bottom,0px));display:flex;gap:.6rem}
+#fab .btn,.fwa{min-height:48px;padding:.75rem 1.2rem}
+.fwa{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;border-radius:999px;background:#0F2A22;border:1px solid #2FC08F;color:#D6F7E8;font-weight:700;font-size:.95rem;text-decoration:none}
+.fwa:hover{background:#14382D}
+.chat-on #fab{display:none}
+@media(max-width:767px){
+ #fab{left:0;right:0;bottom:0;padding:.6rem 1rem calc(.6rem + env(safe-area-inset-bottom,0px));background:rgba(6,11,20,.94);border-top:1px solid var(--line)}
+ #fab>*{flex:1 1 0}
+ footer{padding-bottom:calc(6.5rem + env(safe-area-inset-bottom,0px))!important}
+ /* 16px evita que el iPhone haga zoom al tocar un campo */
+ .inp{font-size:16px}
+}
+
+/* Conversación */
+.msg{font-size:.95rem;line-height:1.45}
+.wab{display:flex;width:100%;margin-top:.2rem;background:#25D366;box-shadow:none;color:#05270F;white-space:nowrap}
+
+/* Mapa */
+#map .zl{font-size:17px}#map .zl.on{font-size:21px}
+@media(max-width:767px){#map .zl{font-size:25px}#map .zl.on{font-size:30px}#map .bs{font-size:16px}}
+
+/* Servicios en celular: foto más baja para ver texto y botón juntos */
+@media(max-width:900px){.svc .ph{aspect-ratio:4/3}.svc .num{display:none}.svc .bl li{font-size:.82rem}}
+
+/* Panel */
+.demo-note{font-size:.82rem;color:#CBD5E1;background:rgba(251,191,36,.09);border:1px solid rgba(251,191,36,.3);border-radius:.75rem;padding:.6rem .85rem;margin-bottom:1rem}
+.adnav .ic{display:inline-flex;justify-content:center;font-size:1rem}
+
+.badge{white-space:nowrap}
+.zbtn{gap:.6rem}
+@media(max-width:767px){
+ body:not(.in-seq) #navCta{display:none}
+ #zList .zbtn{padding:.7rem .75rem;font-size:.84rem}
+ #fillBtn{margin-left:0;flex:1 1 100%;order:3}
+ #fillBtn,#litIn{white-space:nowrap}
+ .bx>.flex:has(#fillBtn){flex-wrap:wrap}
+}
+.segc{max-width:100%;overflow-x:auto}
+.segc button{flex:none;white-space:nowrap}
