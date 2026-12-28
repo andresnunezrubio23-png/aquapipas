@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>AquaPipas, elige tu página</title>
+<link rel="icon" href="img/icono.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light}*{box-sizing:border-box;min-width:0}
+body{margin:0;font:17px/1.45 Figtree,system-ui,sans-serif;color:#07303F;background:#fff}
+main{width:min(1240px,100%);margin:auto;padding:clamp(24px,4vw,52px) clamp(16px,4vw,40px)}
+h1{font-size:clamp(32px,4.4vw,54px);line-height:1.04;letter-spacing:-.025em;margin:0 0 8px;font-weight:800;text-wrap:balance}
+p{margin:0;color:#4C6B77}
+ul{list-style:none;margin:clamp(22px,3vw,36px) 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:clamp(26px,3.4vw,44px)}
+a{display:block;color:inherit;text-decoration:none;border-radius:16px}a:focus-visible{outline:3px solid #2FB872;outline-offset:6px}
+.v{position:relative;padding:0 0 22px 0}
+.v img{display:block;height:auto}.pc{width:92%;margin-left:8%;border-radius:12px;border:1px solid #C5D8DF}
+.cel{position:absolute;left:0;bottom:0;width:21%;border-radius:12px;border:3px solid #07303F}
+h2{font-size:24px;line-height:1.15;margin:14px 0 4px;font-weight:800;letter-spacing:-.01em}
+.ver{display:inline-flex;align-items:center;min-height:44px;color:#00789F;font-weight:700}a:hover .ver{text-decoration:underline}
+@media(max-width:760px){ul{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<main>
+<h1>Elige cómo quieres tu página</h1>
+<p>Son diseños que ya funcionan. Ábrelos y haz un pedido de prueba.</p>
+<ul>
+<li><a href="opcion-1.html"><div class="v"><img class="pc" src="opciones/vista-1-pc.webp" width="1100" height="619" alt="Opción 1 en computadora"><img class="cel" src="opciones/vista-1-cel.webp" width="440" height="749" alt="Opción 1 en celular"></div><h2>1. Una sola pantalla</h2><p>Sin scroll. Se cotiza y se pide en cuanto abre.</p><span class="ver">Abrir opción 1</span></a></li>
+<li><a href="opcion-2.html"><div class="v"><img class="pc" src="opciones/vista-2-pc.webp" width="1100" height="619" alt="Opción 2 en computadora"><img class="cel" src="opciones/vista-2-cel.webp" width="440" height="749" alt="Opción 2 en celular"></div><h2>2. Se desliza de lado</h2><p>Sin scroll. Cinco pantallas con menú, como una app.</p><span class="ver">Abrir opción 2</span></a></li>
+<li><a href="opcion-3.html"><div class="v"><img class="pc" src="opciones/vista-3-pc.webp" width="1100" height="619" alt="Opción 3 en computadora"><img class="cel" src="opciones/vista-3-cel.webp" width="440" height="749" alt="Opción 3 en celular"></div><h2>3. Página corta</h2><p>Poco scroll. Los precios por zona están a la vista.</p><span class="ver">Abrir opción 3</span></a></li>
+<li><a href="index.html"><div class="v"><img class="pc" src="opciones/vista-0-pc.webp" width="1100" height="619" alt="Página actual en computadora"><img class="cel" src="opciones/vista-0-cel.webp" width="440" height="749" alt="Página actual en celular"></div><h2>La actual</h2><p>La más completa, con recorrido animado y más scroll.</p><span class="ver">Abrir la actual</span></a></li>
+</ul>
+</main>
+</body>
+</html>
