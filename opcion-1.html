@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>AquaPipas, opción 1: una sola pantalla</title>
+<link rel="icon" href="img/icono.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="opciones/base.css">
+<style>
+:root{color-scheme:light;--ink:#07303F;--mut:#4C6B77;--acc:#00789F;--cta:#00789F;--ctat:#fff;--campo:#fff;--sel:#E2F4FA;--borde:#C5D8DF;--foco:#2FB872;--mal:#B42318;--r:12px;--rb:14px}
+body{font:16px/1.45 Figtree,system-ui,sans-serif;color:var(--ink);background:#fff}
+.pag{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(430px,.75fr);min-height:100vh;min-height:100dvh}
+.foto{position:relative;background:#00789F;overflow:hidden;display:flex;flex-direction:column}
+.foto img{flex:1;width:100%;min-height:0;height:0;object-fit:cover;object-position:62% 60%}
+.lema{background:#00789F;color:#fff;padding:30px clamp(24px,4vw,56px) 34px}
+h1{font-size:clamp(34px,4.2vw,60px);line-height:1.02;font-weight:800;letter-spacing:-.025em;text-wrap:balance}
+.lema p{margin-top:10px;font-size:18px;color:#D8F1FA;max-width:46ch}
+.lado{display:flex;flex-direction:column;padding:22px clamp(24px,3vw,44px) 18px}
+.cab{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.cab a:last-child{display:inline-flex;align-items:center;gap:6px;color:#0B6B43;font-weight:700;text-decoration:none;min-height:44px}
+.ped{margin:auto 0;padding:20px 0}.ped .p1,.ped .p2{gap:20px}
+h2{font-size:26px;font-weight:800;letter-spacing:-.01em;line-height:1.15}
+.mas{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--borde);padding-top:8px}
+.mas button{border:0;background:none;min-height:46px;font-weight:600;color:var(--acc)}.mas button:hover{text-decoration:underline}
+dialog{border:0;border-radius:20px;padding:24px;width:min(560px,calc(100vw - 24px));max-height:86dvh;color:var(--ink);overflow:auto}
+dialog::backdrop{background:rgba(3,34,46,.6)}
+dialog header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+dialog header button{border:0;background:var(--sel);width:44px;height:44px;border-radius:50%;font-size:20px}
+.serv li button{display:grid;grid-template-columns:84px 1fr;gap:14px;align-items:center;width:100%;text-align:left;border:0;background:none;padding:8px 0;border-bottom:1px solid var(--borde)}
+.serv img{width:84px;height:64px;object-fit:cover;border-radius:10px}.serv b{display:block;font-size:17px}.serv span{color:var(--mut);font-size:15px}
+.zon button{display:flex;justify-content:space-between;width:100%;border:0;border-bottom:1px solid var(--borde);background:none;padding:14px 0;font-size:17px}.zon button:hover,.serv button:hover{background:var(--sel)}
+@media(max-width:860px){
+ .pag{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr}
+ .foto{height:clamp(150px,27dvh,250px);display:block}.foto img{position:absolute;inset:0;height:100%;object-position:60% 62%}
+ .lema{position:absolute;left:0;right:0;bottom:0;padding:34px 18px 12px;background:linear-gradient(180deg,rgba(0,74,99,0),rgba(0,74,99,.92) 55%)}
+ .lema p{display:none}h1{font-size:29px}
+ .lado{padding:6px 18px calc(4px + env(safe-area-inset-bottom,0px))}.ped{padding:6px 0;margin:0 0 auto}.ped .p1,.ped .p2{gap:13px}
+ h2{display:none}.mas{padding-top:2px}
+}
+</style>
+</head>
+<body>
+<main class="pag">
+ <section class="foto"><img src="img/pipa-rotulada.webp" alt="Pipa de AquaPipas estacionada en una calle de Guadalajara"><div class="lema"><h1>Tu pipa de agua, sin vueltas.</h1><p>10,000 litros por pipa en Guadalajara y su zona metropolitana. Elige, ve el precio y pide por WhatsApp.</p></div></section>
+ <section class="lado">
+  <header class="cab"><span class="logo"><span data-ico="gota"></span>AquaPipas</span><a data-wa target="_blank" rel="noopener"><span data-ico="wa"></span><span data-tel></span></a></header>
+  <form class="ped" id="ped"></form>
+  <nav class="mas" aria-label="Más información"><button data-d="dS">Servicios</button><button data-d="dZ">Precios</button><button data-d="dF">Preguntas</button></nav>
+ </section>
+</main>
+<dialog id="dS"><header><h2 style="display:block">Servicios</h2><button aria-label="Cerrar">✕</button></header><ul class="serv" id="serv"></ul></dialog>
+<dialog id="dZ"><header><h2 style="display:block">Precio por pipa</h2><button aria-label="Cerrar">✕</button></header><ul class="zon" data-zonas></ul></dialog>
+<dialog id="dF"><header><h2 style="display:block">Preguntas</h2><button aria-label="Cerrar">✕</button></header><div data-faq></div></dialog>
+<script src="js/datos.js"></script><script src="opciones/pedido.js"></script>
+<script>
+{const ped=document.getElementById('ped');montarPedido(ped);
+document.getElementById('serv').innerHTML=SERV.map(s=>`<li><button type="button" data-u="${s[0]}"><img src="img/servicio-${s[3]}.webp" alt="" loading="lazy"><span><b style="color:var(--ink)">${s[1]}</b>${s[2]}</span></button></li>`).join('');
+datosComunes();
+document.addEventListener('click',e=>{const d=e.target.closest('[data-d]'),u=e.target.closest('[data-u]'),z=e.target.closest('[data-z]'),g=e.target.closest('dialog');
+ if(d)document.getElementById(d.dataset.d).showModal();
+ if(u)ped.elegir({uso:u.dataset.u});if(z)ped.elegir({zona:z.dataset.z});
+ if(g&&(u||z||e.target===g||e.target.closest('dialog header button')))g.close()})}
+</script>
+</body>
+</html>

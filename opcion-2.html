@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>AquaPipas, opción 2: se desliza de lado</title>
+<link rel="icon" href="img/icono.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="opciones/base.css">
+<style>
+:root{color-scheme:dark;--ink:#F1F7FA;--mut:#B4C7D3;--acc:#4CC9EE;--cta:#22B8E6;--ctat:#04202E;--campo:#0C2030;--sel:#123A50;--borde:#294558;--foco:#2FC08F;--mal:#FF9D92;--r:14px;--rb:99px;--pie:72px}
+html,body{height:100%;overflow:hidden}
+body{font:16px/1.5 Inter,system-ui,sans-serif;color:var(--ink);background:#06111C}
+h1,h2,.logo{font-family:"Plus Jakarta Sans",Inter,sans-serif;font-weight:800;letter-spacing:-.025em;line-height:1.05;text-wrap:balance}
+h1{font-size:clamp(40px,6.4vw,88px);max-width:12ch}h2{font-size:clamp(28px,3.8vw,52px)}
+.barra{position:fixed;z-index:5;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:calc(12px + env(safe-area-inset-top,0px)) clamp(18px,4vw,56px) 12px;background:linear-gradient(180deg,rgba(6,17,28,.85),rgba(6,17,28,0))}
+.barra .cta.wa{min-height:44px;font-size:15px}
+.tira{display:flex;height:100vh;height:100dvh;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none}.tira::-webkit-scrollbar{display:none}
+.tira>section{position:relative;flex:0 0 100%;height:100%;scroll-snap-align:start;scroll-snap-stop:always;overflow:hidden}
+.fondo,.fondo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.fondo:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,17,28,.9),rgba(6,17,28,.55) 50%,rgba(6,17,28,.15)),linear-gradient(0deg,rgba(6,17,28,.9),rgba(6,17,28,0) 45%)}
+.in{position:relative;height:100%;overflow-y:auto;display:flex;flex-direction:column;justify-content:safe center;gap:22px;padding:84px clamp(18px,7vw,110px) calc(var(--pie) + 26px + env(safe-area-inset-bottom,0px))}
+.in.abajo{justify-content:safe flex-end}
+.in>p{font-size:clamp(17px,1.5vw,21px);color:#DAE6ED;max-width:44ch}
+.acc{display:flex;gap:12px;flex-wrap:wrap}
+.vid{background:rgba(6,17,28,.88);border-radius:22px;padding:clamp(16px,2vw,28px);width:min(560px,100%)}.vid .p1,.vid .p2{gap:16px}
+.mosaico{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;flex:0 1 460px;min-height:0}
+.mosaico button{position:relative;border:0;border-radius:18px;overflow:hidden;padding:0;text-align:left;background:#0C2030;min-height:0}
+.mosaico img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s}.mosaico button:hover img{transform:scale(1.05)}
+.mosaico span{position:absolute;left:0;right:0;bottom:0;padding:60px 16px 16px;background:linear-gradient(0deg,rgba(6,17,28,.95) 30%,rgba(6,17,28,0));color:#DAE6ED;font-size:15px;line-height:1.35}.mosaico b{display:block;color:#fff;font-size:19px;line-height:1.2;margin-bottom:4px}
+.zon{width:min(560px,100%)}.zon button{display:flex;justify-content:space-between;width:100%;border:0;border-bottom:1px solid rgba(255,255,255,.2);background:none;padding:12px 2px;font-size:clamp(17px,1.6vw,21px)}.zon b{font-family:"Plus Jakarta Sans";font-weight:800}.zon button:hover{color:var(--acc)}
+.faq{width:min(640px,100%)}
+.tabs{position:fixed;z-index:6;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom,0px));display:flex;gap:4px;padding:6px;border-radius:99px;background:rgba(10,28,42,.95);border:1px solid var(--borde)}
+.tabs button{border:0;background:none;border-radius:99px;min-height:46px;padding:0 20px;font-weight:600;font-size:15px;color:#C6D6E0;white-space:nowrap;display:flex;align-items:center;gap:8px}
+.tabs button[aria-current=true]{background:var(--cta);color:#04202E}
+@media(max-width:760px){
+ .tabs{left:0;right:0;bottom:0;transform:none;border-radius:0;border-width:1px 0 0;padding:4px 4px calc(4px + env(safe-area-inset-bottom,0px));gap:0}
+ .tabs button{flex:1;flex-direction:column;gap:2px;font-size:12px;padding:7px 0;border-radius:12px;justify-content:center;min-height:54px}.tabs .ico{width:20px;height:20px}
+ .in{padding-top:74px;padding-bottom:calc(var(--pie) + 8px + env(safe-area-inset-bottom,0px));gap:14px}
+ .fondo:after{background:linear-gradient(0deg,rgba(6,17,28,.96) 12%,rgba(6,17,28,.72) 55%,rgba(6,17,28,.2))}
+ .vid{padding:14px;border-radius:18px}.vid .p1,.vid .p2{gap:12px}
+ .mosaico{grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,minmax(0,1fr));flex:1 1 auto}.mosaico button:last-child{grid-column:span 2}.mosaico b{font-size:16px;margin:0}.mosaico span{padding:30px 12px 10px;font-size:0}.mosaico b{font-size:16px}
+ .zon button{padding:11px 2px}.faq summary{padding:11px 0;font-size:15px}.faq details p{font-size:15px}
+ .barra .cta.wa{padding:0 14px}
+}
+</style>
+</head>
+<body>
+<header class="barra"><span class="logo"><span data-ico="gota"></span>AquaPipas</span><a class="cta wa" data-wa target="_blank" rel="noopener"><span data-ico="wa"></span>WhatsApp</a></header>
+<main class="tira" id="tira">
+ <section aria-label="Inicio"><div class="fondo"><picture><source media="(orientation:portrait)" srcset="img/escena-1-v.webp"><img src="img/escena-1.webp" alt="Chofer caminando hacia su pipa al amanecer"></picture></div><div class="in abajo"><h1>Agua de confianza, hasta tu puerta.</h1><p>Pipas de 10,000 litros en Guadalajara y su zona metropolitana.</p><div class="acc"><button class="cta" data-ir2="1">Cotizar mi pipa</button></div></div></section>
+ <section aria-label="Cotizar"><div class="fondo"><picture><source media="(orientation:portrait)" srcset="img/escena-2-v.webp"><img src="img/escena-2.webp" alt="" loading="lazy"></picture></div><div class="in"><h2>Cotiza y pide</h2><form class="ped vid" id="ped"></form></div></section>
+ <section aria-label="Servicios"><div class="in"><h2>¿Para qué la necesitas?</h2><div class="mosaico" id="serv"></div></div></section>
+ <section aria-label="Precios"><div class="fondo"><picture><source media="(orientation:portrait)" srcset="img/escena-4-v.webp"><img src="img/escena-4.webp" alt="" loading="lazy"></picture></div><div class="in"><h2>Precio por pipa</h2><ul class="zon" data-zonas></ul></div></section>
+ <section aria-label="Ayuda"><div class="fondo"><picture><source media="(orientation:portrait)" srcset="img/escena-7-v.webp"><img src="img/escena-7.webp" alt="" loading="lazy"></picture></div><div class="in"><h2>¿Tienes dudas?</h2><div class="faq" data-faq="5"></div><p>Te atiende <span data-quien></span> en el <b data-tel style="white-space:nowrap"></b>.</p></div></section>
+</main>
+<nav class="tabs" id="tabs" aria-label="Secciones"></nav>
+<script src="js/datos.js"></script><script src="opciones/pedido.js"></script>
+<script>
+{const ped=document.getElementById('ped'),tira=document.getElementById('tira'),tabs=document.getElementById('tabs');montarPedido(ped);
+document.getElementById('serv').innerHTML=SERV.map(s=>`<button type="button" data-u="${s[0]}"><img src="img/servicio-${s[3]}.webp" alt="" loading="lazy"><span><b>${s[1]}</b>${s[2]}</span></button>`).join('');
+tabs.innerHTML=[['Inicio','casa'],['Cotizar','pipa'],['Servicios','alberca'],['Precios','ajustes'],['Ayuda','chat']].map((t,i)=>`<button type="button" data-ir2="${i}">${ICO[t[1]]}${t[0]}</button>`).join('');
+datosComunes();
+const ve=i=>tira.scrollTo({left:i*tira.clientWidth}),B=[...tabs.children],N=B.length;let cur=0;
+const marca=()=>{cur=Math.round(tira.scrollLeft/tira.clientWidth);B.forEach((b,i)=>b.setAttribute('aria-current',i===cur));[...tira.children].forEach((s,i)=>s.inert=i!==cur)};
+tira.addEventListener('scroll',marca,{passive:true});marca();
+addEventListener('resize',()=>tira.scrollTo({left:cur*tira.clientWidth,behavior:'instant'}));
+addEventListener('keydown',e=>{if(/INPUT|SELECT/.test(e.target.tagName))return;if(e.key==='ArrowRight')ve(Math.min(N-1,cur+1));if(e.key==='ArrowLeft')ve(Math.max(0,cur-1))});
+document.addEventListener('click',e=>{const i=e.target.closest('[data-ir2]'),u=e.target.closest('[data-u]'),z=e.target.closest('[data-z]');if(i)ve(+i.dataset.ir2);if(u){ped.elegir({uso:u.dataset.u});ve(1)}if(z){ped.elegir({zona:z.dataset.z});ve(1)}})}
+</script>
+</body>
+</html>
